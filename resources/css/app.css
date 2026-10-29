@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+/* Latin subsets only: the site is English and the Ghanaian names it uses are Latin. */
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-700.css';
+@import '@fontsource/cormorant-garamond/latin-600-italic.css';
+@import '@fontsource-variable/inter/wght.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Véraine kit tokens, adapted for Onyansani */
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+    --color-ink: #1a1a1a;          /* titles, buttons */
+    --color-ink-hover: #363636;
+    --color-body: #5a6260;         /* paragraph text (AA on white, cultured and platinum) */
+    --color-muted: #6b7270;         /* placeholders (AA on white) */
+    --color-ecru: #c2b280;         /* brand gold */
+    --color-ecru-deep: #75663a;    /* gold for text: AA on white, cultured, platinum */
+    --color-line: #8f9492;         /* form borders: lightest grey that keeps 3:1 on white */
+    --color-charleston: #292929;
+    --color-platinum: #e6e7e4;
+    --color-cultured: #f6f5f2;     /* page background */
+    --color-lotion: #fbfbfb;       /* cards */
+    --color-signal: #b91c1c;       /* error text: deeper than the logo red for AA */
+    --color-brand-red: #d9141c;    /* the red S in the logo, small accents only */
+
+    --container-site: 90rem;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+        @apply bg-cultured font-sans text-body;
+    }
+
+    h1, h2, h3, h4, h5 {
+        @apply font-serif font-bold text-ink;
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    ::selection {
+        @apply bg-ecru/60 text-ink;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-ecru-deep;
+    }
+
+    /* Tailwind 4 resets buttons to the default cursor; restore the hand on anything clickable. */
+    a[href], button:not(:disabled), [role="button"], summary, label[for], select, input[type="checkbox"], input[type="radio"], input[type="submit"], [data-look-open], [data-gallery-thumb] {
+        cursor: pointer;
+    }
+
+    button:disabled, [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+}
+
+@utility wrap {
+    @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
+}
+
+@utility eyebrow {
+    @apply text-sm font-medium tracking-wide text-ecru-deep sm:text-base;
+}
+
+@utility title-xl { @apply text-4xl leading-[1.05] sm:text-5xl lg:text-6xl; }
+@utility title-lg { @apply text-3xl leading-tight sm:text-4xl lg:text-5xl; }
+@utility title-md { @apply text-2xl leading-tight sm:text-3xl; }
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-200 sm:text-base;
+}
+
+@utility btn-dark { @apply btn bg-ink text-white hover:bg-ink-hover; }
+@utility btn-light { @apply btn bg-white text-ink hover:bg-cultured; }
+@utility btn-ghost { @apply btn border border-white/70 text-white hover:bg-white hover:text-ink; }
+@utility btn-outline { @apply btn border border-ink text-ink hover:bg-ink hover:text-white; }
+
+/* White text on photos: a tight shadow for edges plus a soft glow for bright highlights. */
+@utility scrim-text {
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 0 24px rgb(0 0 0 / 0.35);
+}
+
+@utility field {
+    @apply w-full border border-line bg-white px-4 py-3 text-ink transition-colors placeholder:text-muted hover:border-ink focus:border-ink focus:ring-1 focus:ring-ink focus:outline-none;
+}
+
+@layer components {
+    /* Rich text from the dashboard */
+    .prose-site {
+        @apply max-w-none text-lg leading-relaxed text-body;
+    }
+    .prose-site > * + * { @apply mt-5; }
+    .prose-site h2 { @apply mt-10 text-3xl; }
+    .prose-site h3 { @apply mt-8 text-2xl; }
+    .prose-site a { @apply text-ink underline decoration-ecru underline-offset-4; }
+    .prose-site ul { @apply list-disc pl-6; }
+    .prose-site ol { @apply list-decimal pl-6; }
+    .prose-site blockquote { @apply border-l-2 border-ecru pl-5 font-serif text-2xl italic text-ink; }
+    .prose-site img { @apply w-full; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+@keyframes look-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+
+dialog[data-look][open] { display: block; }
+body:has(dialog[open]) { overflow: hidden; }
