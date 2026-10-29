@@ -1,59 +1,124 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Onyansani
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website and content dashboard for **Onyansani Enterprise**, a Ghanaian fashion house making bespoke, corporate, traditional and casual wear. *Crafted in Ghana. Designed for the World.*
 
-## About Laravel
+The public site showcases collections and takes enquiries by WhatsApp or the contact form. There's no online checkout yet. Everything on it is managed from the dashboard at `/admin`.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| | |
+|---|---|
+| Framework | Laravel 12 (PHP 8.2+) |
+| Database | MySQL 8+ |
+| Dashboard | Filament 5 |
+| Front end | Blade, Tailwind CSS 4, Vite, a little plain JavaScript |
+| Fonts and icons | Cormorant Garamond and Inter (self-hosted), Material Symbols as inline SVG |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Getting started
 
-## Learning Laravel
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Create a MySQL database (`onyansani` by default) and fill in `DB_*` in `.env`. Set `SUPER_ADMIN_NAME` and `SUPER_ADMIN_EMAIL` for the first dashboard account. Then:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+php artisan migrate --seed          # tables, starter content and the super admin
+php artisan storage:link            # serves uploaded images
+npm install && npm run build
+```
 
-## Laravel Sponsors
+The seeder prints a **temporary password** for the super admin once. Sign in at `/admin`, change it under your profile, and set up two-factor when asked.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Optional sample products and draft FAQs built from the brand photos:
 
-### Premium Partners
+```bash
+php artisan db:seed --class=DemoContentSeeder
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Running locally
 
-## Contributing
+```bash
+composer run dev     # web server, queue, logs and Vite together
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Or run `php artisan serve` and `npm run dev` separately.
 
-## Code of Conduct
+## Environment settings
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Beyond the standard Laravel settings:
 
-## Security Vulnerabilities
+| Key | Purpose |
+|---|---|
+| `SUPER_ADMIN_NAME`, `SUPER_ADMIN_EMAIL` | First dashboard account, created by `db:seed` |
+| `JOURNAL_ENABLED` | `false` hides the Journal from the public site; posts can still be prepared in the dashboard |
+| `SESSION_ENCRYPT` | Keep `true` |
+| `SESSION_SECURE_COOKIE` | `true` in production (HTTPS only) |
+| `MAIL_*` | Needed for password reset and invite emails. With `MAIL_MAILER=log` they're written to `storage/logs/laravel.log` |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Dashboard
 
-## License
+| Section | What it manages |
+|---|---|
+| **Catalogue** | Collections (categories) and products, with gallery and variations |
+| **Content** | Homepage (hero carousel and every section), About page, Journal, testimonials, FAQs |
+| **Inbox** | Contact form enquiries and newsletter subscribers |
+| **Settings** | Site settings (contact details, socials, logos) and users |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Roles
+
+| | Super Admin | Admin | Editor |
+|---|---|---|---|
+| Catalogue and content | ✓ | ✓ | Create and edit, no deleting |
+| Inbox (customers' personal details) | ✓ | ✓ | – |
+| Users and site settings | ✓ | – | – |
+
+Super admins add users under **Settings → Users**. If you leave the password blank, the new user is emailed a link to choose their own. From the user list you can also send a password reset link or reset someone's two-factor. Everyone can change their own password from their profile, and the login page has **Forgot password?**.
+
+### Images
+
+- Uploads are cropped to the shape each section uses (4:5 products and collections, 16:9 hero, 3:2 journal) and resized, so they always fit.
+- The site makes WebP copies at 480, 960, 1600 and 2400px on first use (in `storage/app/public/_v`) and serves the right size per screen.
+- Each hero slide has a **Keep in view** setting. **Left third** and **Far left** move the photo right on desktop when the person stands on the left of the frame.
+
+## Security
+
+- Two-factor sign-in (authenticator app) is required for every dashboard user. Secrets are stored encrypted.
+- Passwords must be at least 12 characters with mixed character types. In production they're also checked against known data breaches.
+- Public forms have CSRF protection, a hidden spam trap and a minimum fill time, and are rate-limited to 3 per minute and 20 per day per visitor.
+- Every page sends security headers: a strict Content Security Policy on the public site, frame and content-type protection, and HSTS over HTTPS.
+- Rich text from the dashboard is sanitised before it's shown. Uploads are limited to JPEG, PNG and WebP up to 5MB.
+- Deactivated users can't sign in.
+
+## SEO
+
+- Page titles, descriptions, canonical links, and Open Graph and Twitter/X sharing tags.
+- Structured data (JSON-LD): the business as a clothing store, products (with price when shown), articles and breadcrumbs.
+- `/sitemap.xml` lists published pages and refreshes when content changes.
+- `/robots.txt` blocks `/admin` in production and blocks everything elsewhere, so staging copies stay out of search results.
+
+## Tests
+
+```bash
+composer test
+```
+
+Covers public pages, hidden and unpublished content, form spam and rate limits, rich-text cleaning, security headers, roles and permissions, two-factor, invites and password resets, the sitemap and structured data.
+
+## Deploying
+
+1. `composer install --no-dev --optimize-autoloader` (this also republishes Filament's assets)
+2. `npm ci && npm run build`
+3. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://…`, `SESSION_SECURE_COOKIE=true`, and real `MAIL_*` and `DB_*` settings
+4. `php artisan migrate --force`, then `php artisan storage:link`
+5. `php artisan optimize`
+
+Uploaded files live in `storage/app/public` and aren't in the repository. Back them up, or seed them again, separately.
+
+After launch, submit `https://<domain>/sitemap.xml` in Google Search Console.
+
+## Credits
+
+Built by [iScript Systems](https://iscriptsystems.com). Icons are [Material Symbols](https://github.com/google/material-design-icons) (Apache 2.0, see `resources/icons/LICENSE`).
