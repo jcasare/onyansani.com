@@ -1,0 +1,107 @@
+# Test every push to main, then deploy it to the Namecheap server.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   SSH_HOST  server hostname, e.g. premium349.web-hosting.com
+#   SSH_PORT  21098 on Namecheap shared hosting
+#   SSH_USER  cPanel username
+#   SSH_KEY   private key whose public half is in the server's ~/.ssh/authorized_keys
+
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits for the running one instead of cutting it off.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, intl, pdo_sqlite, zip, bcmath, exif
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: npm ci
+      - run: npm run build
+
+      - name: Run tests
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+
+      # The server has no Node, so it receives the compiled CSS and JS from here.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: public/build
+          retention-days: 1
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      APP_DIR: onyansani-app
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: build
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
+          printf 'Host server\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/deploy\n' "$SSH_HOST" "$SSH_PORT" "$SSH_USER" > ~/.ssh/config
+
+      - name: Pull code and install dependencies
+        run: |
+          ssh server "bash -se" <<EOF
+          set -e
+          cd ~/$APP_DIR
+          php artisan down --retry=15 || true
+          git pull --ff-only
+          composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+          php artisan migrate --force
+          EOF
+
+      - name: Upload compiled assets
+        run: rsync -az --delete build/ "server:$APP_DIR/public/build/"
+
+      - name: Rebuild caches and go live
+        run: |
+          ssh server "bash -se" <<EOF
+          set -e
+          cd ~/$APP_DIR
+          php artisan optimize:clear
+          php artisan optimize
+          php artisan filament:optimize
+          php artisan up
+          EOF
+
+      # If anything above failed after the site went into maintenance, bring it back up.
+      - name: Make sure the site is up
+        if: failure()
+        run: ssh server "cd ~/$APP_DIR && php artisan up" || true
