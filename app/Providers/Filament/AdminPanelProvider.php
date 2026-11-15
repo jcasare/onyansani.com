@@ -11,6 +11,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -46,6 +47,13 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->navigationGroups(['Catalogue', 'Content', 'Inbox', 'Settings'])
             ->sidebarCollapsibleOnDesktop()
+            // Media library cards: let the content shrink to the card and float the checkbox over the image.
+            ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): string => '<style>
+                .media-grid .fi-ta-record { position: relative; }
+                .media-grid .fi-ta-record-content-ctn { min-width: 0; padding-inline: .75rem; }
+                .media-grid .fi-ta-record-content .fi-ta-col { width: 100%; }
+                .media-grid .fi-ta-record-checkbox { position: absolute; top: 1.6rem; right: 1.6rem; z-index: 2; margin: 0; }
+            </style>')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([

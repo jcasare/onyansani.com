@@ -27,6 +27,7 @@ class MediaTable
         return $table
             ->defaultSort('created_at', 'desc')
             ->contentGrid(['sm' => 2, 'md' => 3, 'xl' => 5])
+            ->extraAttributes(['class' => 'media-grid'])
             ->paginated([20, 40, 80])
             ->recordUrl(fn (Media $record) => route('filament.admin.resources.media.edit', $record))
             ->columns([
@@ -35,6 +36,7 @@ class MediaTable
                 Stack::make([
                     ViewColumn::make('card')
                         ->view('filament.tables.media-card')
+                        ->grow()
                         ->searchable(['name', 'alt', 'caption', 'path']),
                 ]),
             ])
