@@ -115,5 +115,19 @@
     </main>
 
     <x-site.footer :site="$site" />
+
+    @isset($preview)
+        <div class="fixed inset-x-0 bottom-0 z-50 bg-ink/95 text-white shadow-2xl backdrop-blur" role="status">
+            <div class="wrap flex flex-col items-center justify-between gap-3 py-3 text-sm sm:flex-row">
+                <p><strong class="font-semibold text-ecru">Preview</strong> · These changes are not live until you save them in the dashboard.</p>
+                <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+                    @foreach ($preview['pages'] as $key => $label)
+                        <a href="{{ route('preview', ['token' => $preview['token'], 'page' => $key]) }}" @class(['hover:text-ecru', 'text-ecru underline underline-offset-4' => $preview['page'] === $key])>{{ $label }}</a>
+                    @endforeach
+                    <a href="{{ url('/admin') }}" class="btn-light !px-4 !py-1.5 !text-sm">Back to dashboard</a>
+                </div>
+            </div>
+        </div>
+    @endisset
 </body>
 </html>

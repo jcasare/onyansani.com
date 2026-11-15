@@ -11,6 +11,14 @@ class ProductController extends Controller
     {
         abort_unless($product->is_published, 404);
 
+        return $this->render($product);
+    }
+
+    /**
+     * The product page for a record that may be unsaved, as dashboard previews need.
+     */
+    public function render(Product $product): View
+    {
         $product->load('category');
 
         return view('products.show', [

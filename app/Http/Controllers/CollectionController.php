@@ -20,6 +20,11 @@ class CollectionController extends Controller
     {
         abort_unless($category->is_published, 404);
 
+        return $this->render($category);
+    }
+
+    public function render(Category $category): View
+    {
         return view('collections.show', [
             'category' => $category,
             'categories' => Category::published()->get(),

@@ -35,6 +35,11 @@ class Setting extends Model
      */
     public static function group(string $group): array
     {
+        // Unsaved dashboard changes shown by a preview, for this request only.
+        if (app()->bound("settings.preview.{$group}")) {
+            return app("settings.preview.{$group}");
+        }
+
         $saved = Cache::rememberForever("settings.{$group}", fn () => static::query()->where('key', $group)->value('value'));
 
         return $saved ?? config("onyansani.{$group}", []);

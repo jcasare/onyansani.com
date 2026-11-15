@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Concerns\HasPreview;
 use App\Models\Setting;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
@@ -16,10 +17,23 @@ use Filament\Schemas\Schema;
  */
 abstract class SettingsPage extends Page
 {
+    use HasPreview;
+
     /** @var array<string, mixed>|null */
     public ?array $data = [];
 
     abstract protected static function settingsKey(): string;
+
+    /** The public page a preview opens on first. */
+    protected static function previewPage(): string
+    {
+        return 'home';
+    }
+
+    protected function previewTarget(): array
+    {
+        return ['kind' => 'settings', 'group' => static::settingsKey(), 'page' => static::previewPage()];
+    }
 
     public function mount(): void
     {
@@ -40,6 +54,7 @@ abstract class SettingsPage extends Page
                 ->footer([
                     Actions::make([
                         Action::make('save')->label('Save changes')->submit('save')->keyBindings(['mod+s']),
+                        $this->previewAction(),
                     ])->sticky(),
                 ]),
         ]);

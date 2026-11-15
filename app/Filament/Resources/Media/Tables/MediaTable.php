@@ -6,14 +6,14 @@ use App\Models\Media;
 use App\Support\Media as MediaUrl;
 use App\Support\MediaLibrary;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\Layout\Stack;
-use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -30,22 +30,13 @@ class MediaTable
             ->paginated([20, 40, 80])
             ->recordUrl(fn (Media $record) => route('filament.admin.resources.media.edit', $record))
             ->columns([
+                // One view draws the whole card, so long names and badges cannot spill out of the grid.
+                // Wrapped in a layout component, as Filament only lays records out in a grid then.
                 Stack::make([
-                    ImageColumn::make('path')
-                        ->label('')
-                        ->disk('public')
-                        ->imageHeight('11rem')
-                        ->extraImgAttributes(['class' => 'w-full object-cover rounded-lg', 'loading' => 'lazy', 'style' => 'width:100%;object-fit:cover']),
-                    TextColumn::make('name')->weight('medium')->searchable(['name', 'alt', 'caption', 'path'])->limit(40),
-                    TextColumn::make('meta')
-                        ->state(fn (Media $record) => collect([$record->folder(), $record->dimensions(), $record->humanSize()])->filter()->implode(' · '))
-                        ->color('gray')
-                        ->size('xs'),
-                    TextColumn::make('alt')
-                        ->state(fn (Media $record) => $record->alt ? null : 'No alt text')
-                        ->badge()
-                        ->color('warning'),
-                ])->space(2),
+                    ViewColumn::make('card')
+                        ->view('filament.tables.media-card')
+                        ->searchable(['name', 'alt', 'caption', 'path']),
+                ]),
             ])
             ->filters([
                 SelectFilter::make('folder')
@@ -54,12 +45,14 @@ class MediaTable
                 Filter::make('missing_alt')->label('Missing alt text')->query(fn (Builder $query) => $query->whereNull('alt')->orWhere('alt', '')),
             ])
             ->recordActions([
-                EditAction::make()->label('Details'),
-                Action::make('open')
-                    ->label('Open')
-                    ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
-                    ->url(fn (Media $record) => MediaUrl::url($record->path), shouldOpenInNewTab: true),
-                static::deleteAction(DeleteAction::make()),
+                ActionGroup::make([
+                    EditAction::make()->label('Details'),
+                    Action::make('open')
+                        ->label('Open file')
+                        ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
+                        ->url(fn (Media $record) => MediaUrl::url($record->path), shouldOpenInNewTab: true),
+                    static::deleteAction(DeleteAction::make()),
+                ]),
             ])
             ->toolbarActions([
                 BulkAction::make('delete')

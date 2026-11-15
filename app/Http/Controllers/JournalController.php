@@ -18,6 +18,11 @@ class JournalController extends Controller
     {
         abort_unless($post->is_published && $post->published_at?->isPast(), 404);
 
+        return $this->render($post);
+    }
+
+    public function render(Post $post): View
+    {
         return view('journal.show', [
             'post' => $post,
             'more' => Post::published()->whereKeyNot($post->getKey())->take(3)->get(),

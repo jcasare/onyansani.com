@@ -35,7 +35,7 @@ class SeoController extends Controller
     public function robots(): Response
     {
         $lines = app()->isProduction()
-            ? ['User-agent: *', 'Disallow: /admin', 'Disallow: /livewire', 'Disallow: /*?*product=', '', 'Sitemap: '.route('sitemap')]
+            ? ['User-agent: *', 'Disallow: /admin', 'Disallow: /livewire', 'Disallow: /preview', '', 'Sitemap: '.route('sitemap')]
             // Keep staging and local copies out of search results.
             : ['User-agent: *', 'Disallow: /'];
 

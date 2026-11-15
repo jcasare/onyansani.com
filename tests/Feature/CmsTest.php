@@ -5,7 +5,11 @@ namespace Tests\Feature;
 use App\Enums\Role;
 use App\Filament\Resources\Media\Pages\EditMedia;
 use App\Filament\Resources\Media\Pages\ListMedia;
+use App\Filament\Pages\HomepageContent;
+use App\Filament\Resources\Products\Pages\CreateProduct;
 use App\Filament\Resources\Products\Pages\EditProduct;
+use App\Models\Setting;
+use App\Support\Preview;
 use App\Models\Category;
 use App\Models\Media;
 use App\Models\Product;
@@ -110,5 +114,55 @@ class CmsTest extends TestCase
             ->assertHasNoFormErrors();
 
         $this->assertSame($path, $product->fresh()->image);
+    }
+
+    public function test_product_preview_shows_unsaved_changes_without_saving(): void
+    {
+        $product = $this->product(['image' => $this->image('products/coat.jpg'), 'summary' => 'Old summary']);
+
+        Livewire::test(EditProduct::class, ['record' => $product->getRouteKey()])
+            ->fillForm(['summary' => 'Brand new summary'])
+            ->callAction('preview')
+            ->assertNotified('Preview ready');
+
+        $this->assertSame('Old summary', $product->fresh()->summary);
+
+        $url = Preview::store(['kind' => 'product', 'id' => $product->id, 'data' => [...$product->toArray(), 'summary' => 'Brand new summary']]);
+        $this->get($url)->assertOk()->assertSee('Brand new summary')->assertSee('These changes are not live')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->get('/products/steel-coat')->assertDontSee('Brand new summary');
+    }
+
+    public function test_new_unpublished_products_can_be_previewed(): void
+    {
+        Livewire::test(CreateProduct::class)->assertActionExists('preview');
+
+        $url = Preview::store(['kind' => 'product', 'id' => null, 'data' => ['name' => 'Draft Kaftan', 'slug' => 'draft-kaftan', 'image' => $this->image('products/k.jpg')]]);
+
+        $this->get($url)->assertOk()->assertSee('Draft Kaftan');
+        $this->get('/products/draft-kaftan')->assertNotFound();
+    }
+
+    public function test_homepage_preview_does_not_change_the_live_site(): void
+    {
+        $home = Setting::group('home');
+        $url = Preview::store(['kind' => 'settings', 'group' => 'home', 'page' => 'home', 'data' => [...$home, 'statement' => [...$home['statement'], 'title' => 'A Preview Statement']]]);
+
+        $this->get($url)->assertOk()->assertSee('A Preview Statement');
+        $this->get('/')->assertDontSee('A Preview Statement');
+        $this->get($url.'?page=contact')->assertOk()->assertSee('Let');
+
+        $home['hero']['slides'] = collect($home['hero']['slides'])->map(fn ($slide, $i) => [...$slide, 'image' => $this->image("home/slide-{$i}.jpg")])->all();
+        Setting::put('home', $home);
+
+        Livewire::test(HomepageContent::class)->callAction('preview')->assertNotified('Preview ready');
+    }
+
+    public function test_previews_are_private_to_their_editor(): void
+    {
+        $url = Preview::store(['kind' => 'product', 'id' => null, 'data' => ['name' => 'Secret', 'slug' => 'secret']]);
+
+        $this->actingAs(User::factory()->create(['role' => Role::SuperAdmin]))->get($url)->assertNotFound();
+        auth()->logout();
+        $this->get($url)->assertNotFound();
     }
 }

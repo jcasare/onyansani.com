@@ -34,6 +34,11 @@ class AboutContent extends SettingsPage
         return 'about';
     }
 
+    protected static function previewPage(): string
+    {
+        return 'about';
+    }
+
     protected static function iconList(string $name, string $label, bool $withText = false): Repeater
     {
         return Repeater::make($name)

@@ -8,10 +8,11 @@ use App\Support\MediaLibrary;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Schemas\Components\Image;
+use Filament\Schemas\Components\Html;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Text;
 use Filament\Schemas\Schema;
+use Illuminate\Support\HtmlString;
 
 class MediaForm
 {
@@ -23,9 +24,11 @@ class MediaForm
                 Section::make()
                     ->columnSpan(2)
                     ->schema([
-                        Image::make(fn (Media $record) => MediaUrl::url($record->path).'?v='.$record->updated_at?->timestamp, fn (Media $record) => $record->alt ?? '')
-                            ->imageHeight('28rem')
-                            ->visible(fn (Media $record) => $record->isImage()),
+                        Html::make(fn (Media $record) => new HtmlString(sprintf(
+                            '<div style="display:flex;justify-content:center;border-radius:.5rem;overflow:hidden;background:rgba(128,128,128,.08)"><img src="%s" alt="%s" style="display:block;max-width:100%%;max-height:28rem;object-fit:contain"></div>',
+                            e(MediaUrl::url($record->path).'?v='.$record->updated_at?->timestamp),
+                            e($record->alt ?? ''),
+                        )))->visible(fn (Media $record) => $record->isImage()),
                         TextInput::make('name')->required()->maxLength(120),
                         TextInput::make('alt')
                             ->label('Alt text')
