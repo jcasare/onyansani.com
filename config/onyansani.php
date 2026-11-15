@@ -21,6 +21,7 @@ return [
         'phone' => '+233 26 625 5725',
         'whatsapp' => '233266255725',
         'email' => 'contact@onyansani.com',
+        'email_secondary' => 'suleman@onyansani.com',
         'announcement' => 'Call Us On',
         'address' => 'North Legon, Accra, Ghana',
         'map_url' => null,

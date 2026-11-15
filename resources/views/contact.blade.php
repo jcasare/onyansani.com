@@ -27,6 +27,9 @@
                 <x-site.icon name="mail" class="text-3xl text-ecru-deep" />
                 <h2 class="mt-5 text-2xl">Email</h2>
                 <p class="mt-2 break-all"><a href="mailto:{{ $site['email'] }}" class="text-lg text-ink hover:underline">{{ $site['email'] }}</a></p>
+                @if ($site['email_secondary'] ?? null)
+                    <p class="mt-1 break-all"><a href="mailto:{{ $site['email_secondary'] }}" class="text-lg text-ink hover:underline">{{ $site['email_secondary'] }}</a></p>
+                @endif
             </div>
         @endif
 

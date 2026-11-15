@@ -60,7 +60,11 @@ class SiteSettings extends SettingsPage
                         TextInput::make('whatsapp')
                             ->tel()
                             ->helperText('International format without + or spaces, e.g. 233266255725.'),
-                        TextInput::make('email')->email(),
+                        TextInput::make('email')->label('Main email')->email(),
+                        TextInput::make('email_secondary')
+                            ->label('Second email')
+                            ->email()
+                            ->helperText('Shown under the main email on the contact page.'),
                         TextInput::make('announcement')
                             ->label('Top bar text')
                             ->helperText('Shown before the phone number, which links to a call, e.g. "Call Us On".')
