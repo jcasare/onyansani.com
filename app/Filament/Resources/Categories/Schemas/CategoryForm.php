@@ -49,7 +49,7 @@ class CategoryForm
                             ->imageAspectRatio('4:5')->automaticallyCropImagesToAspectRatio()->automaticallyResizeImagesMode('contain')->automaticallyResizeImagesToWidth('1400')
                             ->helperText('Portrait 4:5, at least 1400 × 1750 px.')
                             ->imageEditor(),
-                        Toggle::make('is_published')->label('Published')->default(true),
+                        Toggle::make('is_published')->label('Published')->default(true)->helperText('Off keeps it as a draft: hidden from the site, but you can still preview it.'),
                         Toggle::make('is_featured')->label('Show on homepage'),
                     ]),
                 SeoSection::make(),

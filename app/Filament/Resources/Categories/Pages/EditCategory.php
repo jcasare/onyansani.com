@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Categories\Pages;
 
+use App\Filament\Concerns\HasHistory;
 use App\Filament\Concerns\HasPreview;
 use App\Filament\Resources\Categories\CategoryResource;
 use Filament\Actions\Action;
@@ -11,6 +12,7 @@ use Filament\Support\Icons\Heroicon;
 
 class EditCategory extends EditRecord
 {
+    use HasHistory;
     use HasPreview;
 
     protected static string $resource = CategoryResource::class;
@@ -19,6 +21,7 @@ class EditCategory extends EditRecord
     {
         return [
             $this->previewAction(),
+            $this->historyAction(),
             Action::make('view')
                 ->label('View on site')
                 ->icon(Heroicon::OutlinedArrowTopRightOnSquare)

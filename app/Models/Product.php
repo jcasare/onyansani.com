@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRevisions;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends Model
 {
+    use HasRevisions;
+
     protected $fillable = [
         'category_id', 'name', 'slug', 'summary', 'description', 'price', 'show_price',
         'image', 'gallery', 'variations', 'is_featured', 'is_published', 'sort_order', 'seo_title', 'seo_description',

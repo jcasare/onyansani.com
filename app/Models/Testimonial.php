@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRevisions;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Testimonial extends Model
 {
+    use HasRevisions;
+
     protected $fillable = ['quote', 'author', 'location', 'is_published', 'sort_order'];
 
     protected function casts(): array

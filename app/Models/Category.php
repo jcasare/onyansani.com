@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRevisions;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Category extends Model
 {
+    use HasRevisions;
+
     protected $fillable = ['name', 'slug', 'tagline', 'description', 'image', 'is_featured', 'is_published', 'sort_order', 'seo_title', 'seo_description'];
 
     protected function casts(): array

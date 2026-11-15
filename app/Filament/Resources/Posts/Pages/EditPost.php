@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Posts\Pages;
 
+use App\Filament\Concerns\HasHistory;
 use App\Filament\Concerns\HasPreview;
 use App\Filament\Resources\Posts\PostResource;
 use Filament\Actions\Action;
@@ -11,6 +12,7 @@ use Filament\Support\Icons\Heroicon;
 
 class EditPost extends EditRecord
 {
+    use HasHistory;
     use HasPreview;
 
     protected static string $resource = PostResource::class;
@@ -19,6 +21,7 @@ class EditPost extends EditRecord
     {
         return [
             $this->previewAction(),
+            $this->historyAction(),
             Action::make('view')
                 ->label('View on site')
                 ->icon(Heroicon::OutlinedArrowTopRightOnSquare)

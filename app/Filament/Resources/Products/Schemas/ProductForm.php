@@ -54,7 +54,7 @@ class ProductForm
                 Section::make('Visibility')
                     ->columnSpan(1)
                     ->schema([
-                        Toggle::make('is_published')->label('Published')->default(true),
+                        Toggle::make('is_published')->label('Published')->default(true)->helperText('Off keeps it as a draft: hidden from the site, but you can still preview it.'),
                         Toggle::make('is_featured')->label('Feature on homepage'),
                         Toggle::make('show_price')->label('Show price')->live(),
                         TextInput::make('price')

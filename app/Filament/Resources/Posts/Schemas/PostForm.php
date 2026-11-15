@@ -52,8 +52,11 @@ class PostForm
                             ->helperText('Landscape 3:2, at least 2000 × 1333 px.')
                             ->imageEditor(),
                         TextInput::make('topic')->placeholder('Lifestyle & Inspiration'),
-                        Toggle::make('is_published')->label('Published'),
-                        DateTimePicker::make('published_at')->default(now()),
+                        Toggle::make('is_published')->label('Published')->helperText('Off keeps it as a draft: hidden from the site, but you can still preview it.'),
+                        DateTimePicker::make('published_at')
+                            ->label('Publish date')
+                            ->default(now())
+                            ->helperText('Pick a future date to schedule it. It appears on the site automatically at that time.'),
                     ]),
                 SeoSection::make(),
             ]);

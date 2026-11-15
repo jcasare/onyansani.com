@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRevisions;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 
 class Setting extends Model
 {
+    use HasRevisions;
+
     protected $fillable = ['key', 'value'];
 
     protected function casts(): array

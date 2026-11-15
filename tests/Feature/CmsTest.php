@@ -13,6 +13,7 @@ use App\Filament\Resources\Products\Pages\EditProduct;
 use App\Models\Category;
 use App\Models\Media;
 use App\Models\Product;
+use App\Models\Revision;
 use App\Models\Setting;
 use App\Models\User;
 use App\Support\Preview;
@@ -211,5 +212,57 @@ class CmsTest extends TestCase
         $this->get('/products/steel-coat')
             ->assertSee('<title>Steel Grey Coat Made In Accra | Onyansani</title>', false)
             ->assertSee('Tailored wool coat.');
+    }
+
+    public function test_edits_can_be_rolled_back_from_history(): void
+    {
+        $product = $this->product(['image' => $this->image('products/coat.jpg'), 'summary' => 'First words']);
+
+        Livewire::test(EditProduct::class, ['record' => $product->getRouteKey()])
+            ->assertActionHidden('history')
+            ->fillForm(['summary' => 'Second words'])
+            ->call('save');
+
+        $revision = $product->revisions()->first();
+        $this->assertSame(['summary'], $revision->changed);
+        $this->assertSame($this->user->id, $revision->user_id);
+
+        Livewire::test(EditProduct::class, ['record' => $product->getRouteKey()])
+            ->assertActionVisible('history')
+            ->callAction('history', ['revision' => $revision->id])
+            ->assertSchemaStateSet(['summary' => 'First words']);
+
+        $this->assertSame('First words', $product->fresh()->summary);
+        // The undone version is kept too.
+        $this->assertSame('Second words', $product->revisions()->first()->data['summary']);
+    }
+
+    public function test_settings_pages_keep_history(): void
+    {
+        Livewire::test(PagesContent::class)->fillForm(['contact.title' => 'Version One'])->call('save');
+        Livewire::test(PagesContent::class)->fillForm(['contact.title' => 'Version Two'])->call('save');
+
+        $revision = Setting::firstWhere('key', 'pages')->revisions()->first();
+
+        Livewire::test(PagesContent::class)
+            ->callAction('history', ['revision' => $revision->id])
+            ->assertSchemaStateSet(['contact.title' => 'Version One']);
+
+        $this->get('/contact')->assertSee('Version One');
+    }
+
+    public function test_reordering_does_not_fill_history_and_old_versions_are_pruned(): void
+    {
+        $product = $this->product();
+
+        $product->update(['sort_order' => 5]);
+        $this->assertSame(0, $product->revisions()->count());
+
+        foreach (range(1, Product::REVISIONS_KEPT + 5) as $i) {
+            $product->update(['summary' => "Edit {$i}"]);
+        }
+
+        $this->assertSame(Product::REVISIONS_KEPT, $product->revisions()->count());
+        $this->assertSame(Product::REVISIONS_KEPT, Revision::count());
     }
 }
