@@ -61,7 +61,10 @@ class SiteSettings extends SettingsPage
                             ->tel()
                             ->helperText('International format without + or spaces, e.g. 233266255725.'),
                         TextInput::make('email')->email(),
-                        TextInput::make('announcement')->label('Top bar text')->columnSpanFull(),
+                        TextInput::make('announcement')
+                            ->label('Top bar text')
+                            ->helperText('Shown before the phone number, which links to a call, e.g. "Call Us On".')
+                            ->columnSpanFull(),
                         Textarea::make('address')->rows(2),
                         TextInput::make('map_url')->label('Google Maps link')->url(),
                     ]),

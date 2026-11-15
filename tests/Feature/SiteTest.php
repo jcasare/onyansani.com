@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Models\Category;
-use App\Models\Enquiry;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\Subscriber;
@@ -81,35 +80,29 @@ class SiteTest extends TestCase
             ->assertHeader('Content-Security-Policy');
     }
 
-    public function test_enquiry_is_stored(): void
-    {
-        $product = $this->product();
-
-        $this->post('/contact', [
-            ...$this->spamGuard(),
-            'name' => 'Ama Mensah',
-            'email' => 'ama@example.com',
-            'message' => 'I would like this in navy please.',
-            'product_id' => $product->id,
-        ])->assertRedirect()->assertSessionHasNoErrors();
-
-        $this->assertDatabaseHas(Enquiry::class, ['email' => 'ama@example.com', 'product_id' => $product->id]);
-    }
-
     public function test_bots_are_rejected(): void
     {
-        $data = ['name' => 'Bot', 'email' => 'bot@example.com', 'message' => 'Buy cheap things now!!'];
+        $data = ['email' => 'bot@example.com'];
 
         // Honeypot filled
-        $this->post('/contact', [...$this->spamGuard(), 'website' => 'http://spam.test', ...$data])->assertSessionHasErrors('form');
+        $this->post('/newsletter', [...$this->spamGuard(), 'website' => 'http://spam.test', ...$data])->assertSessionHasErrors('form');
 
         // Submitted instantly
-        $this->post('/contact', ['_rendered' => Crypt::encryptString((string) now()->timestamp), ...$data])->assertSessionHasErrors('form');
+        $this->post('/newsletter', ['_rendered' => Crypt::encryptString((string) now()->timestamp), ...$data])->assertSessionHasErrors('form');
 
         // Missing/forged timestamp
-        $this->post('/contact', ['_rendered' => 'forged', ...$data])->assertSessionHasErrors('form');
+        $this->post('/newsletter', ['_rendered' => 'forged', ...$data])->assertSessionHasErrors('form');
 
-        $this->assertDatabaseCount(Enquiry::class, 0);
+        $this->assertDatabaseCount(Subscriber::class, 0);
+    }
+
+    public function test_contact_page_links_to_call_and_whatsapp(): void
+    {
+        $this->get('/contact')
+            ->assertOk()
+            ->assertSee('href="tel:+233266255725"', false)
+            ->assertSee('href="https://wa.me/233266255725"', false)
+            ->assertDontSee('<form method="POST" action="'.url('/contact'), false);
     }
 
     public function test_forms_are_rate_limited(): void

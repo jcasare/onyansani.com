@@ -27,7 +27,8 @@
     --color-cultured: #f6f5f2;     /* page background */
     --color-lotion: #fbfbfb;       /* cards */
     --color-signal: #b91c1c;       /* error text: deeper than the logo red for AA */
-    --color-brand-red: #d9141c;    /* the red S in the logo, small accents only */
+    --color-brand-red: #c80009;    /* the red S in the light-background logo, small accents */
+    --color-brand-red-deep: #701c20; /* deep wine red for the top bar */
 
     --container-site: 90rem;
 }

@@ -78,7 +78,9 @@
                 @if ($whatsapp)
                     <a href="{{ $whatsapp }}" target="_blank" rel="noopener" class="btn-dark"><x-site.icon name="chat" class="text-xl" /> Enquire on WhatsApp</a>
                 @endif
-                <a href="{{ route('contact', ['product' => $product->slug]) }}#enquiry" class="btn-outline"><x-site.icon name="mail" class="text-xl" /> Send an enquiry</a>
+                @if ($site['phone'])
+                    <a href="tel:{{ preg_replace('/[^\d+]/', '', $site['phone']) }}" class="btn-outline"><x-site.icon name="call" class="text-xl" /> Call us</a>
+                @endif
             </div>
 
             <ul class="mt-8 space-y-3 border-t border-platinum pt-8 text-sm">

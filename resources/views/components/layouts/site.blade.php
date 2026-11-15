@@ -52,13 +52,12 @@
 <body class="flex min-h-screen flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
 
-    @if ($site['announcement'])
-        <div class="bg-ecru text-ink">
+    @if ($site['announcement'] || $site['phone'])
+        <div class="bg-brand-red-deep text-white">
             <p class="wrap py-2.5 text-center font-serif text-base font-semibold sm:text-lg">
-                @if ($whatsapp)
-                    <a href="{{ $whatsapp }}" target="_blank" rel="noopener" class="hover:underline">{{ $site['announcement'] }}</a>
-                @else
-                    {{ $site['announcement'] }}
+                {{ $site['announcement'] }}
+                @if ($site['phone'])
+                    <a href="tel:{{ preg_replace('/[^\d+]/', '', $site['phone']) }}" class="whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-white">{{ $site['phone'] }}</a>
                 @endif
             </p>
         </div>

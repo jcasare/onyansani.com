@@ -27,6 +27,5 @@ Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 
 Route::middleware('throttle:forms')->group(function () {
-    Route::post('/contact', [FormController::class, 'enquire'])->name('contact.send');
     Route::post('/newsletter', [FormController::class, 'subscribe'])->name('newsletter.subscribe');
 });
