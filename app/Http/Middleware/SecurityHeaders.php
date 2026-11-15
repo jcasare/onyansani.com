@@ -27,7 +27,13 @@ class SecurityHeaders
         // relies on Livewire/Alpine inline behaviour, so it keeps the headers above only.
         if (! $request->is('admin', 'admin/*', 'livewire*')) {
             $nonce = Vite::cspNonce();
-            $vite = app()->isLocal() ? ' http://localhost:5173 ws://localhost:5173 http://127.0.0.1:5173 ws://127.0.0.1:5173 http://[::1]:5173 ws://[::1]:5173' : '';
+            $vite = '';
+
+            // Allow the Vite dev server on whatever origin it wrote to public/hot.
+            if (app()->isLocal() && is_file($hot = Vite::hotFile())) {
+                $origin = rtrim(trim(file_get_contents($hot)), '/');
+                $vite = " {$origin} ".preg_replace('#^http#', 'ws', $origin);
+            }
 
             $headers['Content-Security-Policy'] = implode('; ', [
                 "default-src 'self'",
