@@ -12,7 +12,8 @@ class PageController extends Controller
     public function about(): View
     {
         return view('about', [
-            'about' => Setting::group('about'),
+            // Defaults fill in fields added after the page was last saved.
+            'about' => Setting::group('about') + config('onyansani.about', []),
             'testimonials' => Testimonial::published()->take(3)->get(),
         ]);
     }

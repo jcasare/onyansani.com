@@ -10,7 +10,9 @@
     $cta = $home['cta'];
 @endphp
 
-<x-layouts.site :image="Media::url($slides[0]['image'] ?? null, 'images/brand/onyansani-hero-2.jpg')">
+@php $seo = \App\Models\Setting::page('home'); @endphp
+
+<x-layouts.site :title="$seo['seo_title']" :description="$seo['seo_description']" :image="Media::url($seo['seo_image'] ?: ($slides[0]['image'] ?? null), 'images/brand/onyansani-hero-2.jpg')">
 
     @push('head')
         <link rel="preload" as="image" fetchpriority="high" imagesizes="100vw"

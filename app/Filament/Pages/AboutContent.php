@@ -82,7 +82,9 @@ class AboutContent extends SettingsPage
                         Textarea::make('mission')->rows(3),
                         static::iconList('values', 'Core values'),
                     ]),
-                    Tab::make('Services')->schema([
+                    Tab::make('Services')->columns(2)->schema([
+                        TextInput::make('services_eyebrow')->label('Small heading'),
+                        TextInput::make('services_title')->label('Heading'),
                         static::iconList('services', 'What we do', withText: true),
                     ]),
                     Tab::make('Organisations')->columns(2)->schema([
@@ -90,9 +92,14 @@ class AboutContent extends SettingsPage
                         Textarea::make('clients_text')->label('Text')->rows(2)->columnSpanFull(),
                         static::iconList('clients', 'Who we serve'),
                     ]),
-                    Tab::make('Future')->schema([
+                    Tab::make('Testimonials')->columns(2)->schema([
+                        TextInput::make('testimonials_eyebrow')->label('Small heading'),
+                        TextInput::make('testimonials_title')->label('Heading'),
+                    ]),
+                    Tab::make('Future')->columns(2)->schema([
+                        TextInput::make('future_eyebrow')->label('Small heading'),
                         TextInput::make('future_title')->label('Heading'),
-                        Textarea::make('future')->label('Text')->rows(3),
+                        Textarea::make('future')->label('Text')->rows(3)->columnSpanFull(),
                     ]),
                 ]),
         ]);

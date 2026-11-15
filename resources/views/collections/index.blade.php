@@ -1,6 +1,7 @@
-<x-layouts.site title="Collections" description="Bespoke, corporate, traditional and casual wear by Onyansani, crafted in Ghana.">
-    <x-site.page-header eyebrow="Collections" title="Designed For Every Occasion"
-        text="Bespoke commissions, corporate wear, heritage pieces and everyday style. All made to order in Ghana.">
+@php $page = \App\Models\Setting::page('collections'); @endphp
+
+<x-layouts.site :title="$page['seo_title'] ?: 'Collections'" :description="$page['seo_description']" :image="\App\Support\Media::url($page['seo_image'])">
+    <x-site.page-header :eyebrow="$page['eyebrow']" :title="$page['title']" :text="$page['text']">
         <x-site.category-tabs :categories="$categories" />
     </x-site.page-header>
 

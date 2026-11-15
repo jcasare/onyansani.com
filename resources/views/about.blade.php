@@ -1,6 +1,8 @@
 @php use App\Support\Media; @endphp
 
-<x-layouts.site title="About" :description="$about['intro']">
+@php $seo = \App\Models\Setting::page('about'); @endphp
+
+<x-layouts.site :title="$seo['seo_title'] ?: 'About'" :description="$seo['seo_description'] ?: $about['intro']" :image="Media::url($seo['seo_image'])">
     <x-site.page-header :eyebrow="$about['eyebrow']" :title="$about['title']" :text="$about['intro']" />
 
     {{-- Story --}}
@@ -49,7 +51,7 @@
     {{-- Services --}}
     @if (! empty($about['services']))
         <section class="wrap py-20 sm:py-28">
-            <x-site.heading eyebrow="What We Do" title="From First Sketch To Final Fitting" />
+            <x-site.heading :eyebrow="$about['services_eyebrow']" :title="$about['services_title']" />
             <ul class="mt-14 grid gap-px bg-platinum sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($about['services'] as $service)
                     <li class="bg-cultured p-8 sm:p-10">
@@ -90,7 +92,7 @@
 
     @if ($testimonials->isNotEmpty())
         <section class="wrap py-20 sm:py-28">
-            <x-site.heading eyebrow="Kind Words" title="Trusted By Those Who Know Elegance" />
+            <x-site.heading :eyebrow="$about['testimonials_eyebrow']" :title="$about['testimonials_title']" />
             <x-site.testimonials :testimonials="$testimonials" />
         </section>
     @endif
@@ -101,7 +103,7 @@
             <img src="{{ asset('images/brand/onyansani-hero-2.jpg') }}" srcset="{{ Media::srcset('images/brand/onyansani-hero-2.jpg') }}" sizes="100vw" alt="" loading="lazy" class="absolute inset-0 -z-10 size-full object-cover object-[50%_30%]">
             <div class="absolute inset-0 -z-10 bg-black/65"></div>
             <div class="wrap py-24 text-center sm:py-32">
-                <x-site.heading eyebrow="Looking Ahead" :title="$about['future_title']" :text="$about['future']" light />
+                <x-site.heading :eyebrow="$about['future_eyebrow']" :title="$about['future_title']" :text="$about['future']" light />
                 <a href="{{ route('collections.index') }}" class="btn-light mt-10">See The Collections</a>
             </div>
         </section>

@@ -1,6 +1,7 @@
-<x-layouts.site title="Journal" description="Interviews, styling guides and stories from Onyansani.">
-    <x-site.page-header eyebrow="From The Journal" title="Style. Substance. Stories."
-        text="Styling notes, behind-the-seams stories and the people who wear Onyansani." />
+@php $page = \App\Models\Setting::page('journal'); @endphp
+
+<x-layouts.site :title="$page['seo_title'] ?: 'Journal'" :description="$page['seo_description']" :image="\App\Support\Media::url($page['seo_image'])">
+    <x-site.page-header :eyebrow="$page['eyebrow']" :title="$page['title']" :text="$page['text']" />
 
     <section class="wrap py-16 sm:py-20">
         @if ($posts->isEmpty())

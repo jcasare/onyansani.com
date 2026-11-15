@@ -10,7 +10,7 @@
     $whatsapp = $site['whatsapp'] ? 'https://wa.me/'.preg_replace('/\D/', '', $site['whatsapp']).'?text='.$whatsappText : null;
 @endphp
 
-<x-layouts.site :title="$product->name" :description="$product->summary" :image="Media::url($product->image)">
+<x-layouts.site :title="$product->seo_title ?: $product->name" :description="$product->seo_description ?: $product->summary" :image="Media::url($product->image)">
     @push('head')
         <x-site.json-ld :data="\App\Support\Seo::product($product)" />
         <x-site.json-ld :data="\App\Support\Seo::breadcrumbs(array_filter([

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Posts\Schemas;
 
+use App\Filament\Forms\SeoSection;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
@@ -54,6 +55,7 @@ class PostForm
                         Toggle::make('is_published')->label('Published'),
                         DateTimePicker::make('published_at')->default(now()),
                     ]),
+                SeoSection::make(),
             ]);
     }
 }

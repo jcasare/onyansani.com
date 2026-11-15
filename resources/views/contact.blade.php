@@ -2,11 +2,11 @@
     $site = \App\Models\Setting::group('site');
     $whatsapp = $site['whatsapp'] ? 'https://wa.me/'.preg_replace('/\D/', '', $site['whatsapp']) : null;
     $hasSocials = $site['facebook'] || $site['instagram'] || $site['x'] || $site['tiktok'];
+    $page = \App\Models\Setting::page('contact');
 @endphp
 
-<x-layouts.site title="Contact" description="Talk to Onyansani about bespoke pieces, corporate wear, sizing or styling.">
-    <x-site.page-header eyebrow="Contact" title="Let’s Talk Style."
-        text="Sizing, fabrics, a corporate order or a bespoke idea. Call, WhatsApp or email us and we will get back to you." />
+<x-layouts.site :title="$page['seo_title'] ?: 'Contact'" :description="$page['seo_description']" :image="\App\Support\Media::url($page['seo_image'])">
+    <x-site.page-header :eyebrow="$page['eyebrow']" :title="$page['title']" :text="$page['text']" />
 
     <section class="wrap grid gap-6 py-16 sm:grid-cols-2 sm:py-24 lg:grid-cols-3">
         @if ($site['phone'] || $whatsapp)

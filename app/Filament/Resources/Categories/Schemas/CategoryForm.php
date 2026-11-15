@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Categories\Schemas;
 
+use App\Filament\Forms\SeoSection;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -51,6 +52,7 @@ class CategoryForm
                         Toggle::make('is_published')->label('Published')->default(true),
                         Toggle::make('is_featured')->label('Show on homepage'),
                     ]),
+                SeoSection::make(),
             ]);
     }
 }

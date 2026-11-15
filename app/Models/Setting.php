@@ -45,6 +45,16 @@ class Setting extends Model
         return $saved ?? config("onyansani.{$group}", []);
     }
 
+    /**
+     * One page's headings and SEO fields, with defaults for anything not saved yet.
+     *
+     * @return array<string, mixed>
+     */
+    public static function page(string $page): array
+    {
+        return (static::get("pages.{$page}") ?? []) + config("onyansani.pages.{$page}", []);
+    }
+
     public static function put(string $group, array $value): void
     {
         static::query()->updateOrCreate(['key' => $group], ['value' => $value]);

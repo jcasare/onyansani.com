@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Post extends Model
 {
-    protected $fillable = ['user_id', 'title', 'slug', 'topic', 'excerpt', 'body', 'cover_image', 'is_published', 'published_at'];
+    protected $fillable = ['user_id', 'title', 'slug', 'topic', 'excerpt', 'body', 'cover_image', 'is_published', 'published_at', 'seo_title', 'seo_description'];
 
     protected function casts(): array
     {

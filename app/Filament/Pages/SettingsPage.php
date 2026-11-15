@@ -37,7 +37,8 @@ abstract class SettingsPage extends Page
 
     public function mount(): void
     {
-        $this->form->fill(Setting::group(static::settingsKey()));
+        // Defaults fill in fields added after the page was last saved.
+        $this->form->fill(Setting::group(static::settingsKey()) + config('onyansani.'.static::settingsKey(), []));
     }
 
     public function defaultForm(Schema $schema): Schema

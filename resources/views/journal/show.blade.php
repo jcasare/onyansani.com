@@ -1,4 +1,4 @@
-<x-layouts.site :title="$post->title" :description="$post->excerpt" :image="\App\Support\Media::url($post->cover_image)" og-type="article">
+<x-layouts.site :title="$post->seo_title ?: $post->title" :description="$post->seo_description ?: $post->excerpt" :image="\App\Support\Media::url($post->cover_image)" og-type="article">
     @push('head')
         <meta property="article:published_time" content="{{ $post->published_at->toAtomString() }}">
         <x-site.json-ld :data="\App\Support\Seo::article($post)" />

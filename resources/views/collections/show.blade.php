@@ -1,4 +1,4 @@
-<x-layouts.site :title="$category->name" :description="$category->description" :image="\App\Support\Media::url($category->image)">
+<x-layouts.site :title="$category->seo_title ?: $category->name" :description="$category->seo_description ?: $category->description" :image="\App\Support\Media::url($category->image)">
     @push('head')
         <x-site.json-ld :data="\App\Support\Seo::breadcrumbs(['Collections' => route('collections.index'), $category->name => route('collections.show', $category)])" />
     @endpush

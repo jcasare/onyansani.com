@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Products\Schemas;
 
+use App\Filament\Forms\SeoSection;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
@@ -107,6 +108,7 @@ class ProductForm
                             ->imageAspectRatio('4:5')->automaticallyCropImagesToAspectRatio()->automaticallyResizeImagesMode('contain')->automaticallyResizeImagesToWidth('1600')
                             ->maxFiles(12),
                     ]),
+                SeoSection::make(),
             ]);
     }
 }

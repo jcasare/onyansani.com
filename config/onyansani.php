@@ -156,6 +156,41 @@ return [
         ],
         'future_title' => 'Taking Ghanaian Creativity Global',
         'future' => 'We are growing beyond Ghana through strategic partnerships and international fashion exhibitions, putting Ghanaian craft in front of the world.',
+        'services_eyebrow' => 'What We Do',
+        'services_title' => 'From First Sketch To Final Fitting',
+        'testimonials_eyebrow' => 'Kind Words',
+        'testimonials_title' => 'Trusted By Those Who Know Elegance',
+        'future_eyebrow' => 'Looking Ahead',
+    ],
+
+    // Headings of the listing pages, and search engine details for every page.
+    'pages' => [
+        'home' => ['seo_title' => null, 'seo_description' => null, 'seo_image' => null],
+        'about' => ['seo_title' => null, 'seo_description' => null, 'seo_image' => null],
+        'collections' => [
+            'eyebrow' => 'Collections',
+            'title' => 'Designed For Every Occasion',
+            'text' => 'Bespoke commissions, corporate wear, heritage pieces and everyday style. All made to order in Ghana.',
+            'seo_title' => null,
+            'seo_description' => 'Bespoke, corporate, traditional and casual wear by Onyansani, crafted in Ghana.',
+            'seo_image' => null,
+        ],
+        'contact' => [
+            'eyebrow' => 'Contact',
+            'title' => 'Let’s Talk Style.',
+            'text' => 'Sizing, fabrics, a corporate order or a bespoke idea. Call, WhatsApp or email us and we will get back to you.',
+            'seo_title' => null,
+            'seo_description' => 'Talk to Onyansani about bespoke pieces, corporate wear, sizing or styling.',
+            'seo_image' => null,
+        ],
+        'journal' => [
+            'eyebrow' => 'From The Journal',
+            'title' => 'Style. Substance. Stories.',
+            'text' => 'Styling notes, behind-the-seams stories and the people who wear Onyansani.',
+            'seo_title' => null,
+            'seo_description' => 'Interviews, styling guides and stories from Onyansani.',
+            'seo_image' => null,
+        ],
     ],
 
 ];

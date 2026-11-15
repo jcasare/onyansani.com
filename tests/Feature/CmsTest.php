@@ -3,17 +3,19 @@
 namespace Tests\Feature;
 
 use App\Enums\Role;
+use App\Filament\Pages\AboutContent;
+use App\Filament\Pages\HomepageContent;
+use App\Filament\Pages\PagesContent;
 use App\Filament\Resources\Media\Pages\EditMedia;
 use App\Filament\Resources\Media\Pages\ListMedia;
-use App\Filament\Pages\HomepageContent;
 use App\Filament\Resources\Products\Pages\CreateProduct;
 use App\Filament\Resources\Products\Pages\EditProduct;
-use App\Models\Setting;
-use App\Support\Preview;
 use App\Models\Category;
 use App\Models\Media;
 use App\Models\Product;
+use App\Models\Setting;
 use App\Models\User;
+use App\Support\Preview;
 use Filament\Actions\Testing\TestAction;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -164,5 +166,50 @@ class CmsTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => Role::SuperAdmin]))->get($url)->assertNotFound();
         auth()->logout();
         $this->get($url)->assertNotFound();
+    }
+
+    public function test_page_headings_and_seo_are_editable(): void
+    {
+        $this->get('/contact')->assertSee('Let’s Talk Style.', false);
+
+        Livewire::test(PagesContent::class)
+            ->fillForm([
+                'contact.title' => 'Come And See Us',
+                'contact.seo_title' => 'Visit The Studio',
+                'contact.seo_description' => 'Book a fitting in North Legon.',
+                'collections.title' => 'Every Piece We Make',
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get('/contact')
+            ->assertSee('Come And See Us')
+            ->assertSee('<title>Visit The Studio | Onyansani</title>', false)
+            ->assertSee('Book a fitting in North Legon.');
+        $this->get('/collections')->assertSee('Every Piece We Make');
+    }
+
+    public function test_about_headings_are_editable_and_older_saves_keep_working(): void
+    {
+        // Saved before the heading fields existed.
+        Setting::put('about', collect(config('onyansani.about'))->except(['services_title', 'testimonials_title'])->all());
+        $this->get('/about')->assertOk()->assertSee('From First Sketch To Final Fitting');
+
+        Livewire::test(AboutContent::class)
+            ->assertSchemaStateSet(['services_title' => 'From First Sketch To Final Fitting'])
+            ->fillForm(['services_title' => 'What We Make'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get('/about')->assertSee('What We Make');
+    }
+
+    public function test_products_have_their_own_search_title(): void
+    {
+        $this->product(['image' => $this->image('products/coat.jpg'), 'seo_title' => 'Steel Grey Coat Made In Accra', 'seo_description' => 'Tailored wool coat.']);
+
+        $this->get('/products/steel-coat')
+            ->assertSee('<title>Steel Grey Coat Made In Accra | Onyansani</title>', false)
+            ->assertSee('Tailored wool coat.');
     }
 }
