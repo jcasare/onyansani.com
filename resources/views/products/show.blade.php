@@ -36,7 +36,7 @@
         <div class="lg:col-span-7" data-gallery>
             <div class="aspect-[4/5] overflow-hidden bg-platinum">
                 @if ($images->isNotEmpty())
-                    <img src="{{ Media::webp($images->first()['src']) }}" alt="{{ $product->name }}" data-gallery-main fetchpriority="high" class="size-full object-cover object-top">
+                    <img src="{{ Media::webp($images->first()['src']) }}" alt="{{ Media::alt($images->first()['src'], $product->name) }}" data-gallery-main fetchpriority="high" class="size-full object-cover object-top">
                 @endif
             </div>
             @if ($images->count() > 1)

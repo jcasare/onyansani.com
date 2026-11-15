@@ -12,7 +12,7 @@
         class="m-auto w-[min(64rem,calc(100%-2rem))] focus:outline-none focus-visible:outline-none max-h-[calc(100svh-2rem)] overflow-y-auto bg-cultured p-0 text-body backdrop:bg-black/70 backdrop:backdrop-blur-sm open:animate-[look-in_.25s_ease-out]">
     <div class="grid md:grid-cols-2">
         <div class="relative bg-platinum">
-            <img src="{{ Media::webp($product->image) }}" alt="{{ $product->name }}" data-look-image loading="lazy"
+            <img src="{{ Media::webp($product->image) }}" alt="{{ Media::alt($product->image, $product->name) }}" data-look-image loading="lazy"
                  class="aspect-[4/5] size-full object-cover object-top md:aspect-auto md:h-full md:max-h-[80svh]">
         </div>
 

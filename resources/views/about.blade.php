@@ -5,7 +5,7 @@
 
     {{-- Story --}}
     <section class="wrap grid items-center gap-10 py-20 sm:py-28 lg:grid-cols-2 lg:gap-20">
-        <img src="{{ Media::url($about['image'] ?? null, 'images/brand/onyansani.jpg') }}" srcset="{{ Media::srcset($about['image'] ?? null, 'images/brand/onyansani.jpg') }}" sizes="(min-width: 1024px) 50vw, 100vw" alt="Onyansani on the runway" loading="lazy"
+        <img src="{{ Media::url($about['image'] ?? null, 'images/brand/onyansani.jpg') }}" srcset="{{ Media::srcset($about['image'] ?? null, 'images/brand/onyansani.jpg') }}" sizes="(min-width: 1024px) 50vw, 100vw" alt="{{ Media::alt($about['image'] ?? null, 'Onyansani on the runway') }}" loading="lazy"
              class="aspect-[4/5] w-full object-cover object-top">
         <div>
             <p class="eyebrow">Our Story</p>

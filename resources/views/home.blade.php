@@ -118,7 +118,7 @@
             </div>
             <figure class="relative order-1 lg:order-2">
                 <img src="{{ Media::url($edit['image'] ?? null, 'images/brand/onyansani-hero-sect-2-img.jpg') }}" srcset="{{ Media::srcset($edit['image'] ?? null, 'images/brand/onyansani-hero-sect-2-img.jpg') }}" sizes="(min-width: 1024px) 50vw, 100vw"
-                     alt="{{ $edit['caption'] ?? '' }}" loading="lazy"
+                     alt="{{ Media::alt($edit['image'] ?? null, $edit['caption'] ?? '') }}" loading="lazy"
                      class="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[640px]">
                 @if ($edit['caption'] ?? null)
                     <figcaption class="px-6 pt-4 text-center font-serif text-xl font-bold text-ink lg:absolute lg:right-6 lg:bottom-6 lg:p-0 lg:text-right lg:text-2xl">{{ $edit['caption'] }}</figcaption>

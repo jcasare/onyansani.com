@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Filament\Forms\MediaPicker;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\Product;
@@ -47,6 +48,9 @@ class AppServiceProvider extends ServiceProvider
             $model::saved(fn () => Cache::forget('sitemap.xml'));
             $model::deleted(fn () => Cache::forget('sitemap.xml'));
         }
+
+        // Every dashboard image field can reuse files from the media library.
+        MediaPicker::register();
 
         // Public contact and newsletter forms.
         RateLimiter::for('forms', fn (Request $request) => [

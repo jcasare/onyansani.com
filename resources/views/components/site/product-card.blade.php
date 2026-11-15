@@ -3,7 +3,7 @@
 <article class="group relative">
     <a href="{{ route('products.show', $product) }}" class="block">
         <div class="aspect-[4/5] overflow-hidden bg-platinum">
-            <img src="{{ \App\Support\Media::url($product->image) }}" srcset="{{ \App\Support\Media::srcset($product->image) }}" sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, 50vw" alt="{{ $product->name }}" loading="lazy"
+            <img src="{{ \App\Support\Media::url($product->image) }}" srcset="{{ \App\Support\Media::srcset($product->image) }}" sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, 50vw" alt="{{ \App\Support\Media::alt($product->image, $product->name) }}" loading="lazy"
                  class="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]">
         </div>
         <div class="mt-4 flex items-baseline justify-between gap-4">

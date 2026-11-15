@@ -66,6 +66,14 @@ class Media
     }
 
     /**
+     * Alt text set in the media library, or the fallback when none has been written.
+     */
+    public static function alt(?string $path, ?string $fallback = null): string
+    {
+        return MediaLibrary::alt($path) ?? (string) $fallback;
+    }
+
+    /**
      * Whether an image is taller than it is wide.
      */
     public static function isPortrait(?string $path, ?string $fallback = null): bool
